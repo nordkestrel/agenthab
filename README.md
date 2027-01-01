@@ -1,22 +1,16 @@
-# AgentHab
-
-**Pick up a coding task in a different agent without copying the chat.**
+![AgentHab — two coding agents passing a task between them](docs/assets/cover-en.svg)
 
 [По-русски](README.ru.md) · [Agent setup](docs/agents.md) · [Command reference](docs/commands.md) · [Example handoff](examples/handoff.md)
 
-A session ends halfway through a fix. The next agent needs the goal, the last thing that worked, and a way to verify the result. AgentHab keeps those details in small Markdown files next to your code.
+**Start a fix in Claude Code and finish it in Codex without copying the chat.** AgentHab stores the goal, the latest findings and the next step in Markdown files in your project. Any coding agent with shell access to the same folder can pick up the task.
 
-```text
-$ agenthab list
-1 · Preserve leading zeros  [paused]
-2 · Document the CSV schema  [active] (codex-2)
-3 · Test empty exports  [review] (gemini-1)
+Imagine a CSV exporter turning the postal code `00701` into `701`. Claude Code spots the conversion and pauses. Codex reads the note, takes the task and submits a fix. A reviewer checks the exported file before closing the task.
 
-$ agenthab claim 1 claude-3
-1 · Preserve leading zeros  [active] (claude-3)
-```
+![Claude Code pauses task 1. Codex reads the note, claims the task and submits it. A reviewer approves.](docs/assets/handoff-en.gif)
 
-One Python file. No account, API key, daemon or third-party packages. Works in a shared local directory on macOS, Linux or WSL with Python 3.9+. Each agent needs permission to read the same files and run the tool.
+*Real CLI output, shortened for clarity. The agent sessions and test results are illustrative. AgentHab does not launch models.* [Read the steps as text](#set-up-a-real-project)
+
+One Python file. No account, API key, daemon or third-party packages. Works in a shared local directory on macOS, Linux or WSL with Python 3.9+.
 
 ## Try it without changing your project
 
@@ -66,6 +60,17 @@ agenthab approve 1 reviewer-3 "Reopened the exported file and verified 00701."
 ```
 
 Found a regression? Use `return` instead of `approve` to send the task back with a concrete next step. [See the review loop and recovery procedure](docs/commands.md).
+
+## See who is working on what
+
+`agenthab list` shows each task and its current status. For example, the first task below is ready for another session. The second already has an owner.
+
+```text
+$ agenthab list
+1 · Preserve leading zeros  [paused]
+2 · Document the CSV schema  [active] (codex-2)
+3 · Test empty exports  [review] (gemini-1)
+```
 
 ## What is shared?
 
