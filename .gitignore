@@ -1,0 +1,12 @@
+.agenthab/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+*.log
+*.db
+*.sqlite*
+*.pem
+*.key
